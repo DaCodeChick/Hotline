@@ -1,9 +1,15 @@
 import { writable, derived, get } from 'svelte/store';
 import type { Room, Message, RoomMember, LoginSession, SyncState } from '../types/matrix';
 
+// Demo mode flag
+export const isDemoMode = writable(false);
+
 // Authentication state
 export const session = writable<LoginSession | null>(null);
-export const isLoggedIn = derived(session, $session => $session !== null);
+export const isLoggedIn = derived(
+  [session, isDemoMode],
+  ([$session, $isDemoMode]) => $session !== null || $isDemoMode
+);
 
 // Rooms state
 export const rooms = writable<Room[]>([]);
@@ -50,9 +56,20 @@ export const syncState = writable<SyncState>({
 
 // Store actions
 export const matrixStore = {
+  // Enable demo mode
+  enableDemoMode() {
+    isDemoMode.set(true);
+  },
+
+  // Disable demo mode
+  disableDemoMode() {
+    isDemoMode.set(false);
+  },
+
   // Set login session
   setSession(sessionData: LoginSession) {
     session.set(sessionData);
+    isDemoMode.set(false); // Disable demo mode when logging in for real
   },
 
   // Clear session (logout)

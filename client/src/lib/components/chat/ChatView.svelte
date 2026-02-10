@@ -1,7 +1,6 @@
 <script lang="ts">
-  import { currentRoom, currentRoomMessages } from '../../stores/matrix';
+  import { currentRoom, currentRoomMessages, matrixStore, isDemoMode } from '../../stores/matrix';
   import { invoke } from '@tauri-apps/api/core';
-  import { onMount } from 'svelte';
   
   let messageInput = '';
   let messagesContainer: HTMLDivElement;
@@ -12,10 +11,29 @@
     
     try {
       sendingMessage = true;
-      await invoke('matrix_send_message', {
-        roomId: $currentRoom.id,
-        message: messageInput.trim(),
-      });
+      
+      if ($isDemoMode) {
+        // Demo mode: Add message locally
+        const demoMessage = {
+          id: `$demo${Date.now()}`,
+          room_id: $currentRoom.id,
+          sender: '@demo:hotline.local',
+          sender_display_name: 'You',
+          sender_avatar_url: undefined,
+          content: messageInput.trim(),
+          timestamp: Date.now() / 1000,
+          event_type: 'm.room.message',
+          is_edited: false,
+        };
+        
+        matrixStore.addMessage($currentRoom.id, demoMessage);
+      } else {
+        // Real mode: Send via Matrix
+        await invoke('matrix_send_message', {
+          roomId: $currentRoom.id,
+          message: messageInput.trim(),
+        });
+      }
       
       messageInput = '';
       
