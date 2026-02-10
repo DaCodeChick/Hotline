@@ -1,6 +1,7 @@
 #include "views/member_list_widget.h"
 #include "core/application.h"
 #include "core/matrix_client.h"
+#include "core/demo_data.h"
 #include <QVBoxLayout>
 #include <QLabel>
 #include <Quotient/room.h>
@@ -44,7 +45,42 @@ void MemberListWidget::refreshMembers()
         return;
     }
     
-    auto *client = Application::instance()->matrixClient();
+    auto *app = Application::instance();
+    
+    // Demo mode: show mock members
+    if (app->isDemoMode()) {
+        auto *demoData = app->demoData();
+        const auto *room = demoData->findRoom(m_currentRoomId);
+        
+        if (!room) {
+            return;
+        }
+        
+        // Add demo members
+        QList<QString> sortedMembers = room->members;
+        std::sort(sortedMembers.begin(), sortedMembers.end());
+        
+        for (const auto &memberId : sortedMembers) {
+            // Extract display name from member ID
+            QString displayName = memberId;
+            if (memberId.startsWith("@")) {
+                int colonIdx = memberId.indexOf(':');
+                if (colonIdx > 0) {
+                    displayName = memberId.mid(1, colonIdx - 1);
+                    displayName[0] = displayName[0].toUpper(); // Capitalize first letter
+                }
+            }
+            
+            auto *item = new QListWidgetItem(displayName);
+            item->setToolTip(memberId);
+            m_memberList->addItem(item);
+        }
+        
+        return;
+    }
+    
+    // Real Matrix mode
+    auto *client = app->matrixClient();
     auto rooms = client->rooms();
     
     Quotient::Room *currentRoom = nullptr;

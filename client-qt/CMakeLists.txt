@@ -34,6 +34,7 @@ set(SOURCES
     src/core/application.cpp
     src/core/settings.cpp
     src/core/matrix_client.cpp
+    src/core/demo_data.cpp
     src/models/room_model.cpp
     src/models/message_model.cpp
     src/models/user_model.cpp
@@ -52,6 +53,7 @@ set(HEADERS
     include/core/application.h
     include/core/settings.h
     include/core/matrix_client.h
+    include/core/demo_data.h
     include/models/room_model.h
     include/models/message_model.h
     include/models/user_model.h

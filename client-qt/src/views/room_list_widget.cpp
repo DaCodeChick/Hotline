@@ -1,6 +1,7 @@
 #include "views/room_list_widget.h"
 #include "core/application.h"
 #include "core/matrix_client.h"
+#include "core/demo_data.h"
 #include <QVBoxLayout>
 #include <QLabel>
 #include <QPushButton>
@@ -59,7 +60,23 @@ void RoomListWidget::refreshRooms()
 {
     m_roomListView->clear();
     
-    auto *client = Application::instance()->matrixClient();
+    auto *app = Application::instance();
+    
+    // Demo mode: show mock rooms
+    if (app->isDemoMode()) {
+        auto *demoData = app->demoData();
+        auto demoRooms = demoData->rooms();
+        
+        for (const auto &room : demoRooms) {
+            auto *item = new QListWidgetItem(room.name);
+            item->setData(Qt::UserRole, room.id);
+            m_roomListView->addItem(item);
+        }
+        return;
+    }
+    
+    // Real Matrix mode
+    auto *client = app->matrixClient();
     auto rooms = client->rooms();
     
     for (auto *room : rooms) {

@@ -30,6 +30,7 @@ private slots:
 
 private:
     void setupUi();
+    void renderDemoMessages();
 
     QString m_currentRoomId;
     QTextEdit *m_messageView = nullptr;

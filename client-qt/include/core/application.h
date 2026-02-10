@@ -9,6 +9,7 @@ namespace HotlineConnect {
 
 class MatrixClient;
 class Settings;
+class DemoData;
 
 /**
  * Main application class for Hotline Connect
@@ -30,6 +31,11 @@ public:
     
     // Settings access
     Settings* settings() const { return m_settings.get(); }
+    
+    // Demo mode
+    bool isDemoMode() const { return m_isDemoMode; }
+    void setDemoMode(bool enabled) { m_isDemoMode = enabled; }
+    DemoData* demoData() const { return m_demoData.get(); }
 
 signals:
     void loginStateChanged(bool loggedIn);
@@ -40,6 +46,8 @@ private:
     
     std::unique_ptr<MatrixClient> m_matrixClient;
     std::unique_ptr<Settings> m_settings;
+    std::unique_ptr<DemoData> m_demoData;
+    bool m_isDemoMode = false;
 };
 
 } // namespace HotlineConnect

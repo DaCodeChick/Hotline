@@ -1,6 +1,7 @@
 #include "views/chat_view_widget.h"
 #include "core/application.h"
 #include "core/matrix_client.h"
+#include "core/demo_data.h"
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QTextEdit>
@@ -9,6 +10,7 @@
 #include <QLabel>
 #include <QScrollBar>
 #include <QDateTime>
+#include <QMessageBox>
 #include <Quotient/room.h>
 #include <Quotient/roommember.h>
 #include <Quotient/events/event.h>
@@ -66,7 +68,15 @@ void ChatViewWidget::refreshMessages()
         return;
     }
     
-    auto *client = Application::instance()->matrixClient();
+    auto *app = Application::instance();
+    
+    // Demo mode: show mock messages
+    if (app->isDemoMode()) {
+        renderDemoMessages();
+        return;
+    }
+    
+    auto *client = app->matrixClient();
     auto rooms = client->rooms();
     
     Quotient::Room *currentRoom = nullptr;
@@ -171,6 +181,66 @@ void ChatViewWidget::refreshMessages()
     scrollBar->setValue(scrollBar->maximum());
 }
 
+void ChatViewWidget::renderDemoMessages()
+{
+    auto *app = Application::instance();
+    auto *demoData = app->demoData();
+    const auto *room = demoData->findRoom(m_currentRoomId);
+    
+    if (!room) {
+        m_messageView->setHtml("<p style='color: red;'>Room not found</p>");
+        return;
+    }
+    
+    // Build HTML for demo messages
+    QString html;
+    html += QString("<style>"
+                    "body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }"
+                    ".message { margin: 10px 0; padding: 8px; background-color: #f3f4f6; border-radius: 8px; }"
+                    ".message-header { font-weight: bold; color: #1f2937; margin-bottom: 4px; }"
+                    ".message-time { color: #6b7280; font-size: 0.85em; margin-left: 8px; }"
+                    ".message-body { color: #374151; word-wrap: break-word; }"
+                    ".room-header { background-color: #e5e7eb; padding: 12px; border-radius: 8px; margin-bottom: 15px; }"
+                    ".room-name { font-size: 1.2em; font-weight: bold; color: #111827; }"
+                    ".room-topic { color: #6b7280; font-size: 0.9em; margin-top: 4px; }"
+                    ".demo-banner { background-color: #fef3c7; color: #92400e; padding: 10px; border-radius: 8px; margin-bottom: 15px; text-align: center; font-weight: bold; }"
+                    "</style>");
+    
+    // Demo mode banner
+    html += "<div class='demo-banner'>📍 DEMO MODE - Messages are not real</div>";
+    
+    // Room header
+    html += "<div class='room-header'>";
+    html += QString("<div class='room-name'>%1</div>").arg(room->name.toHtmlEscaped());
+    if (!room->topic.isEmpty()) {
+        html += QString("<div class='room-topic'>%1</div>").arg(room->topic.toHtmlEscaped());
+    }
+    html += "</div>";
+    
+    // Messages
+    if (room->messages.isEmpty()) {
+        html += "<p style='color: #9ca3af; text-align: center; font-style: italic; margin-top: 30px;'>"
+                "No messages yet.</p>";
+    } else {
+        for (const auto &msg : room->messages) {
+            QString timeStr = msg.timestamp.toLocalTime().toString("hh:mm AP");
+            
+            html += "<div class='message'>";
+            html += QString("<div class='message-header'>%1<span class='message-time'>%2</span></div>")
+                    .arg(msg.displayName.toHtmlEscaped())
+                    .arg(timeStr);
+            html += QString("<div class='message-body'>%1</div>").arg(msg.content.toHtmlEscaped());
+            html += "</div>";
+        }
+    }
+    
+    m_messageView->setHtml(html);
+    
+    // Scroll to bottom
+    auto *scrollBar = m_messageView->verticalScrollBar();
+    scrollBar->setValue(scrollBar->maximum());
+}
+
 void ChatViewWidget::onSendClicked()
 {
     QString message = m_messageInput->text().trimmed();
@@ -179,7 +249,18 @@ void ChatViewWidget::onSendClicked()
         return;
     }
     
-    auto *client = Application::instance()->matrixClient();
+    auto *app = Application::instance();
+    
+    // In demo mode, just show a message box
+    if (app->isDemoMode()) {
+        QMessageBox::information(this, "Demo Mode", 
+            "Messages cannot be sent in demo mode.\n\n"
+            "Please log in with a real Matrix account to send messages.");
+        m_messageInput->clear();
+        return;
+    }
+    
+    auto *client = app->matrixClient();
     client->sendTextMessage(m_currentRoomId, message);
     
     m_messageInput->clear();

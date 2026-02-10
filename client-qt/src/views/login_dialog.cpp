@@ -121,12 +121,12 @@ void LoginDialog::onLoginClicked()
 
 void LoginDialog::onDemoModeClicked()
 {
-    QMessageBox::information(
-        this,
-        "Demo Mode",
-        "Demo mode is not yet implemented in the Qt client.\n\n"
-        "Please log in with a real Matrix account."
-    );
+    // Enable demo mode in the application
+    auto *app = Application::instance();
+    app->setDemoMode(true);
+    
+    // Accept the dialog and proceed to main window
+    accept();
 }
 
 void LoginDialog::onLoginSuccess()
