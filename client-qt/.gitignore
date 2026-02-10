@@ -1,0 +1,20 @@
+# Build artifacts
+build/
+*.o
+*.a
+*.so
+*.dylib
+moc_*
+qrc_*
+
+# IDE
+.vscode/
+.idea/
+*.user
+*.pro.user
+
+# Qt
+*.qmlc
+*.jsc
+Makefile*
+*-build-*
