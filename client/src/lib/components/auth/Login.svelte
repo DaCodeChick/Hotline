@@ -46,7 +46,7 @@
   async function handleDemoMode() {
     // Enable demo mode
     matrixStore.enableDemoMode();
-    matrixStore.setSession(demoSession);
+    matrixStore.setDemoSession(demoSession);
     
     // Load demo data
     matrixStore.setRooms(demoRooms);

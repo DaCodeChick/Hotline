@@ -66,10 +66,16 @@ export const matrixStore = {
     isDemoMode.set(false);
   },
 
-  // Set login session
+  // Set login session (for real Matrix login)
   setSession(sessionData: LoginSession) {
     session.set(sessionData);
     isDemoMode.set(false); // Disable demo mode when logging in for real
+  },
+
+  // Set demo session (for demo mode)
+  setDemoSession(sessionData: LoginSession) {
+    session.set(sessionData);
+    // Note: isDemoMode should already be true, we don't change it here
   },
 
   // Clear session (logout)
