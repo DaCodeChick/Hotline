@@ -1,0 +1,28 @@
+[package]
+name = "hotline-connect"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.0", features = ["protocol-asset"] }
+tauri-plugin-shell = "2.0"
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+# Matrix SDK integration
+matrix-sdk.workspace = true
+
+[features]
+# By default, all features are enabled
+default = ["custom-protocol"]
+# Enables the custom protocol for production
+custom-protocol = ["tauri/custom-protocol"]
