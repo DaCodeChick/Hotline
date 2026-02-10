@@ -9,7 +9,7 @@ authors.workspace = true
 tauri-build = { version = "2.0", features = [] }
 
 [dependencies]
-tauri = { version = "2.0", features = ["protocol-asset"] }
+tauri = { version = "2.0", features = [] }
 tauri-plugin-shell = "2.0"
 serde.workspace = true
 serde_json.workspace = true
@@ -22,7 +22,5 @@ tracing-subscriber.workspace = true
 matrix-sdk.workspace = true
 
 [features]
-# By default, all features are enabled
-default = ["custom-protocol"]
-# Enables the custom protocol for production
-custom-protocol = ["tauri/custom-protocol"]
+# By default, no features are enabled
+default = []
