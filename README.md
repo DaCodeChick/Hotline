@@ -22,9 +22,11 @@ In an age where platforms are increasingly invasive of user privacy, Hotline Con
 We're in the initial development phase, setting up the project structure and basic Matrix integration.
 
 - ✅ Project structure initialized
-- ✅ Tauri + React client framework
+- ✅ Tauri + Svelte client framework
 - ✅ Matrix SDK integration
 - ✅ Basic authentication flow
+- ✅ Adaptive layouts (Desktop/Mobile)
+- ✅ Screen size detection system
 - 🚧 UI components and routing
 - 📋 File sharing features (upcoming)
 - 📋 Voice/video calls (upcoming)
@@ -35,10 +37,11 @@ We're in the initial development phase, setting up the project structure and bas
 
 **Client (Desktop)**
 - **Tauri v2** - Native desktop runtime with Rust backend
-- **React 18+** - Modern UI framework
+- **Svelte 4** - Efficient reactive UI framework
 - **TypeScript** - Type-safe development
 - **Tailwind CSS** - Utility-first styling
 - **matrix-rust-sdk** - Matrix protocol implementation
+- **Adaptive Components** - Desktop/Mobile responsive architecture
 
 **Server (Future)**
 - **Conduit** - Lightweight Matrix homeserver in Rust
