@@ -17,17 +17,19 @@ In an age where platforms are increasingly invasive of user privacy, Hotline Con
 
 ## 🚀 Current Status
 
-**Phase 0: Foundation** (Week 1-2)
+**Phase 1: Core MVP** (Current)
 
-We're in the initial development phase, setting up the project structure and basic Matrix integration.
+Native Qt 6/C++ client with core Matrix features implemented.
 
 - ✅ Project structure initialized
-- ✅ Tauri + Svelte client framework
-- ✅ Matrix SDK integration
-- ✅ Basic authentication flow
-- ✅ Adaptive layouts (Desktop/Mobile)
-- ✅ Screen size detection system
-- 🚧 UI components and routing
+- ✅ Qt 6 + libQuotient client (native, no WebView)
+- ✅ Matrix SDK integration (libQuotient)
+- ✅ Login with Matrix credentials
+- ✅ Demo mode for exploration
+- ✅ Room list and chat view
+- ✅ Send/receive messages
+- ✅ Member list and room management
+- ✅ Create/join rooms
 - 📋 File sharing features (upcoming)
 - 📋 Voice/video calls (upcoming)
 
@@ -36,12 +38,10 @@ We're in the initial development phase, setting up the project structure and bas
 ### Technology Stack
 
 **Client (Desktop)**
-- **Tauri v2** - Native desktop runtime with Rust backend
-- **Svelte 4** - Efficient reactive UI framework
-- **TypeScript** - Type-safe development
-- **Tailwind CSS** - Utility-first styling
-- **matrix-rust-sdk** - Matrix protocol implementation
-- **Adaptive Components** - Desktop/Mobile responsive architecture
+- **Qt 6** - Native cross-platform UI framework
+- **C++23** - Modern C++ with latest features
+- **libQuotient** - Official Qt Matrix SDK
+- **CMake** - Cross-platform build system
 
 **Server (Future)**
 - **Conduit** - Lightweight Matrix homeserver in Rust
@@ -54,9 +54,11 @@ We're in the initial development phase, setting up the project structure and bas
 
 ```
 hotline-connect-2.0/
-├── client/                 # Tauri + React desktop app
-│   ├── src-tauri/         # Rust backend
-│   └── src/               # React frontend
+├── client/                 # Qt 6 + C++ desktop app
+│   ├── src/               # C++ source files
+│   ├── include/           # Header files
+│   ├── resources/         # Qt resources
+│   └── CMakeLists.txt     # Build configuration
 ├── server/                # Custom Matrix homeserver (future)
 ├── bridges/               # Protocol bridges (future)
 ├── shared/                # Shared Rust libraries
@@ -67,20 +69,14 @@ hotline-connect-2.0/
 
 ### Prerequisites
 
-- **Rust** 1.70+ ([Install](https://rustup.rs/))
-- **Node.js** 20+ ([Install](https://nodejs.org/))
+- **Qt 6.9+** ([Install](https://www.qt.io/download-open-source))
+- **CMake 3.24+** ([Install](https://cmake.org/download/))
+- **C++23 compiler** (GCC 13+, Clang 17+, or MSVC 2022+)
 - **System dependencies** (Linux):
   ```bash
-  sudo apt update
-  sudo apt install -y \
-    libwebkit2gtk-4.1-dev \
-    build-essential \
-    curl \
-    wget \
-    file \
-    libssl-dev \
-    libayatana-appindicator3-dev \
-    librsvg2-dev
+  sudo pacman -S qt6-base qt6-multimedia libquotient cmake gcc
+  # Or on Debian/Ubuntu:
+  sudo apt install qt6-base-dev libqt6multimedia6 libquotient-dev cmake build-essential
   ```
 
 ### Getting Started
@@ -91,38 +87,45 @@ hotline-connect-2.0/
    cd Hotline
    ```
 
-2. **Install dependencies**
+2. **Build the client**
    ```bash
    cd client
-   npm install
+   mkdir build && cd build
+   cmake ..
+   make -j$(nproc)
    ```
 
-3. **Run in development mode**
+3. **Run the application**
    ```bash
-   npm run tauri dev
+   ./bin/HotlineConnect
    ```
 
 ### Building for Production
 
 ```bash
 cd client
-npm run tauri build
+mkdir build && cd build
+cmake -DCMAKE_BUILD_TYPE=Release ..
+make -j$(nproc)
+sudo make install
 ```
 
-The compiled application will be in `client/src-tauri/target/release/`.
+The compiled application will be in `client/build/bin/HotlineConnect`.
 
 ## 🗺️ Roadmap
 
 ### Phase 0: Foundation (Week 1-2) ✅
 - Project setup and structure
+- Initial Tauri client (later replaced)
 - Basic Matrix connection
-- Authentication UI
 
-### Phase 1: Core MVP (Week 3-5)
+### Phase 1: Core MVP (Week 3-5) ✅
+- **Complete Qt 6/C++ rewrite** for native performance
 - Room list and chat view
 - Send/receive messages
 - User lists and profiles
 - Create/join rooms
+- Demo mode for testing
 
 ### Phase 2: File Sharing (Week 6-7)
 - File upload/download
@@ -171,7 +174,8 @@ This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENS
 ## 🙏 Acknowledgments
 
 - [Matrix.org](https://matrix.org) for the open communication protocol
-- [Tauri](https://tauri.app) for the amazing desktop framework
+- [Qt Project](https://www.qt.io) for the amazing cross-platform framework
+- [libQuotient](https://github.com/quotient-im/libQuotient) for the Qt Matrix SDK
 - The original Hotline Connect community
 - All contributors and supporters
 

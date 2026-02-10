@@ -11,19 +11,21 @@ This is the new **native Qt 6 client** for Hotline Connect, replacing the previo
 **Implemented:**
 - ✅ Matrix protocol support via libQuotient
 - ✅ Login dialog with homeserver, username, password
+- ✅ Demo mode with pre-populated mock rooms
 - ✅ Room list sidebar with create/join buttons
-- ✅ Chat view for sending/receiving messages
-- ✅ Main window with menu bar
+- ✅ Chat view with full message timeline rendering
+- ✅ Member list sidebar showing room participants
+- ✅ Create/join room dialogs
+- ✅ Main window with three-panel layout
 - ✅ Settings persistence (window geometry, last login)
 - ✅ Auto-sync with Matrix homeserver
 - ✅ Native Qt Widgets UI (fast, responsive)
 
 **To Be Implemented:**
-- ⏳ Full message timeline rendering
-- ⏳ User list/member sidebar
-- ⏳ Create/join room dialogs
-- ⏳ Demo mode
 - ⏳ File uploads/downloads
+- ⏳ Rich message formatting (Markdown, HTML)
+- ⏳ User profiles and avatars
+- ⏳ Read receipts and typing indicators
 - ⏳ Voice/video calls
 - ⏳ Protocol bridges (Hotline 1.x, Carracho)
 
@@ -48,7 +50,7 @@ sudo apt install qt6-base-dev libquotient-dev cmake g++
 ## Building
 
 ```bash
-cd client-qt
+cd client
 mkdir build && cd build
 cmake ..
 make -j$(nproc)
@@ -70,14 +72,15 @@ sudo make install
 ## Project Structure
 
 ```
-client-qt/
+client/
 ├── CMakeLists.txt          # Build configuration
 ├── src/
 │   ├── main.cpp            # Entry point
 │   ├── core/               # Core application logic
 │   │   ├── application.cpp
 │   │   ├── settings.cpp
-│   │   └── matrix_client.cpp
+│   │   ├── matrix_client.cpp
+│   │   └── demo_data.cpp
 │   ├── models/             # Data models (placeholder)
 │   ├── views/              # UI components
 │   │   ├── main_window.cpp
