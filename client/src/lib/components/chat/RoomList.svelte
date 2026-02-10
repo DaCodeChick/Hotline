@@ -1,6 +1,11 @@
 <script lang="ts">
-  import { rooms, currentRoomId, matrixStore } from '../../stores/matrix';
+  import { rooms, currentRoomId, matrixStore, isDemoMode } from '../../stores/matrix';
   import type { Room } from '../../types/matrix';
+  import CreateRoomModal from './CreateRoomModal.svelte';
+  import JoinRoomModal from './JoinRoomModal.svelte';
+
+  let showCreateModal = false;
+  let showJoinModal = false;
 
   function selectRoom(room: Room) {
     matrixStore.selectRoom(room.id);
@@ -16,6 +21,22 @@
     if (count === 0) return '';
     if (count === 1) return '1 member';
     return `${count} members`;
+  }
+
+  function handleCreateRoom() {
+    if ($isDemoMode) {
+      alert('Create room is not available in demo mode. Please log in with a Matrix account.');
+      return;
+    }
+    showCreateModal = true;
+  }
+
+  function handleJoinRoom() {
+    if ($isDemoMode) {
+      alert('Join room is not available in demo mode. Please log in with a Matrix account.');
+      return;
+    }
+    showJoinModal = true;
   }
 </script>
 
@@ -67,14 +88,24 @@
 
   <!-- Actions -->
   <div class="p-3 border-t border-slate-700 space-y-2">
-    <button class="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition">
+    <button 
+      on:click={handleCreateRoom}
+      class="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition"
+    >
       Create Room
     </button>
-    <button class="w-full px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg font-semibold transition">
+    <button 
+      on:click={handleJoinRoom}
+      class="w-full px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg font-semibold transition"
+    >
       Join Room
     </button>
   </div>
 </div>
+
+<!-- Modals -->
+<CreateRoomModal bind:isOpen={showCreateModal} />
+<JoinRoomModal bind:isOpen={showJoinModal} />
 
 <style>
   .room-list {

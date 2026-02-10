@@ -1,11 +1,25 @@
 <script lang="ts">
+  import { onDestroy } from "svelte";
   import { screenSize } from "./lib/stores/screenSize";
   import { isLoggedIn, isDemoMode } from "./lib/stores/matrix";
+  import { startSync, stopSync } from "./lib/services/sync";
   import DesktopLayout from "./lib/components/layouts/DesktopLayout.svelte";
   import MobileLayout from "./lib/components/layouts/MobileLayout.svelte";
   import Login from "./lib/components/auth/Login.svelte";
   import RoomList from "./lib/components/chat/RoomList.svelte";
   import ChatView from "./lib/components/chat/ChatView.svelte";
+
+  // Start sync when logged in, stop when logged out
+  $: if ($isLoggedIn && !$isDemoMode) {
+    startSync();
+  } else {
+    stopSync();
+  }
+
+  // Clean up on component destroy
+  onDestroy(() => {
+    stopSync();
+  });
 </script>
 
 {#if !$isLoggedIn}
